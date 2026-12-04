@@ -43,11 +43,13 @@ if __name__ == "__main__":
     
     # Perform principal component analysis and "rotate" components
     pca = PCA(n_components=4)
-    Z = pca.fit_transform(X)
+    # Z = pca.fit_transform(X)
+    Z = pca.fit_transform(X_std) # Perform PCA on standarised X, not the original one
     
     # Select principal components
     indices = np.argsort(pca.explained_variance_ratio_)
-    Z_reduced = Z[:, indices[:2]]
+    # Z_reduced = Z[:, indices[:2]]
+    Z_reduced = Z[:, :2] # Select two components with the largest explained variance, not the smallest
     
     # K-means clustering
     labels, centroids = kmeans(X_std, k=3, random_state=42)
