@@ -53,11 +53,21 @@ if __name__ == "__main__":
     
     # K-means clustering
     labels, centroids = kmeans(X_std, k=3, random_state=42)
+
+    # Perform PCA transformation on centroids
+    centroids_pca = pca.transform(centroids)
     
     # Plot reduced data with cluster membership and centroids
     plt.figure(figsize=(7, 6))
-    plt.scatter(Z_reduced[:, 0], Z_reduced[:, 1], c=range(len(labels)), cmap='viridis', s=15)
-    plt.scatter(centroids[:, 0], centroids[:, 1], c='red', marker='x', s=100, label='Centroids')
+    # plt.scatter(Z_reduced[:, 0], Z_reduced[:, 1], c=range(len(labels)), cmap='viridis', s=15)
+    plt.scatter(Z_reduced[:, 0], Z_reduced[:, 1], c=labels, cmap='viridis', s=15)
+    # Colour the data points according to their cluster labels, not individually
+    # for better visual demonstration
+
+    # plt.scatter(centroids[:, 0], centroids[:, 1], c='red', marker='x', s=100, label='Centroids')
+    plt.scatter(centroids_pca[:, 0], centroids_pca[:, 1], c='red', marker='x', s=100, label='Centroids')
+    # Plot the transformed centroids instead of the original one
+    # so that they allign with the standarised data points in the plot
     plt.xlabel("PC1")
     plt.ylabel("PC2")
     plt.title("Clustering after dimensionality reduction")
